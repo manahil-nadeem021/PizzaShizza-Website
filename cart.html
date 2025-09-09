@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pizza Shizza - Cart</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Your Cart</h1>
+  </header>
+
+  <main>
+    <div class="cart-container" id="cartContainer">
+      <!-- Cart items inserted here dynamically -->
+    </div>
+
+    <div class="cart-buttons">
+      <button id="clearCartBtn">Clear Cart</button>
+      <button id="checkoutBtn">Checkout</button>
+    </div>
+  </main>
+
+  <script>
+    const cartContainer = document.getElementById('cartContainer');
+    const clearCartBtn = document.getElementById('clearCartBtn');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+
+    function loadCart() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || {};
+      cartContainer.innerHTML = '';
+
+      if (Object.keys(cart).length === 0) {
+        cartContainer.innerHTML = '<p>Your cart is empty.</p>';
+        checkoutBtn.disabled = true;
+        clearCartBtn.disabled = true;
+        return;
+      }
+
+      checkoutBtn.disabled = false;
+      clearCartBtn.disabled = false;
+
+      let total = 0;
+
+      for (const [name, item] of Object.entries(cart)) {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+
+        const div = document.createElement('div');
+        div.classList.add('cart-item');
+
+        div.innerHTML = `
+          <div class="cart-item-info">
+            <div class="cart-item-name">${name}</div>
+            <div class="cart-item-qty">Quantity: ${item.quantity}</div>
+          </div>
+          <div class="cart-item-price">$${itemTotal.toFixed(2)}</div>
+        `;
+
+        cartContainer.appendChild(div);
+      }
+
+      const totalDiv = document.createElement('div');
+      totalDiv.classList.add('cart-total');
+      totalDiv.textContent = `Total: $${total.toFixed(2)}`;
+      cartContainer.appendChild(totalDiv);
+    }
+
+    clearCartBtn.addEventListener('click', () => {
+      localStorage.removeItem('cart');
+      loadCart();
+    });
+
+    checkoutBtn.addEventListener('click', () => {
+      // For simplicity, just go to confirmation page
+      localStorage.removeItem('cart');
+      window.location.href = 'confirmation.html';
+    });
+
+    loadCart();
+  </script>
+</body>
+</html>

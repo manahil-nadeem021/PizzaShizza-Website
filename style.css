@@ -1,0 +1,412 @@
+/* Global Styles */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0f0f0f;
+    color: #d4ffd4;
+    min-height: 100vh;
+  }
+  
+  /* Center box container for signup & confirmation */
+  .center-box {
+    background-color: #1a1a1a;
+    border: 2px solid #6fff6f;
+    border-radius: 12px;
+    padding: 30px 40px;
+    box-shadow: 0 0 20px #6fff6f88;
+    max-width: 400px;
+    margin: auto;
+  }
+  .signup-container {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+  }
+  
+  /* Splash Screen Container */
+#splash-screen {
+  opacity: 1;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #1e1e1e;
+  color: #6fff6f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-size: 2rem;
+  z-index: 9999;
+  text-align: center;
+  animation: fadeIn 1s ease-in-out;
+}
+
+/* Logo Animation */
+.splash-content h1 {
+  margin: 0;
+  font-size: 3rem;
+  animation: bounce 1.2s ease-in-out;
+  text-shadow:
+    0 0 8px #6fff6f,
+    0 0 16px #6fff6f,
+    0 0 24px #6fff6f;
+}
+
+/* Tagline Animation */
+.tagline {
+  margin-top: 10px;
+  font-size: 1.3rem;
+  color: #aaffaa;
+  animation: glowPulse 1.5s ease-in-out infinite;
+  text-shadow:
+    0 0 6px #6fff6f,
+    0 0 12px #4fcf4f;
+}
+
+/* Keyframes for Fade In */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Keyframes for Bounce */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+/* Keyframes for Glowing Pulse */
+@keyframes glowPulse {
+  0% {
+    text-shadow: 0 0 6px #6fff6f, 0 0 12px #4fcf4f;
+  }
+  50% {
+    text-shadow: 0 0 12px #6fff6f, 0 0 24px #4fcf4f;
+  }
+  100% {
+    text-shadow: 0 0 6px #6fff6f, 0 0 12px #4fcf4f;
+  }
+}
+
+  /* Signup Page Specific */
+  .signup-container {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+  }
+  
+  .signup-container h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #6fff6f;
+    font-size: 50px;
+    font-weight: 700;
+    text-shadow: 0 0 5px #6fff6f;
+  }
+  
+  form h2 {
+    color: #6fff6f;
+    margin-bottom: 15px;
+    text-align: center;
+    text-shadow:
+    0 0 2px #6fff6f,
+    0 0 2px #6fff6f,
+    0 0 1px #6fff6f;
+}
+  
+  
+  form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 600;
+  }
+  
+  form input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1.5px solid #6fff6f;
+    background-color: #121212;
+    color: #d4ffd4;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+  }
+  
+  form input::placeholder {
+    color: #7fbf7f;
+  }
+  
+  form input:focus {
+    outline: none;
+    border-color: #4fcf4f;
+    box-shadow: 0 0 8px #4fcf4f88;
+  }
+  
+  form button {
+    margin-top: 25px;
+    width: 100%;
+    background-color: #6fff6f;
+    border: none;
+    color: #0f0f0f;
+    font-weight: 700;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: background-color 0.3s ease;
+  }
+  
+  form button:hover {
+    background-color: #4fcf4f;
+  }
+  
+  /* Menu Page */
+  header {
+    background-color: #1a1a1a;
+    padding: 15px 20px;
+    text-align: center;
+    border-bottom: 2px solid #6fff6f;
+  }
+  
+  header h1 {
+    margin: 0;
+    color: #6fff6f;
+    text-shadow: 0 0 6px #6fff6f;
+  }
+  
+  .menu-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+    gap: 20px;
+    background-color: #0f0f0f;
+    min-height: calc(50vh - 30px);
+  }
+  
+  .pizza-card {
+    background-color: #1a1a1a;
+    border: 2px solid #6fff6f;
+    border-radius: 14px;
+    width: 200px;
+    padding: 15px;
+    color: #d4ffd4;
+    box-shadow: 0 0 12px #6fff6f88;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.2s ease;
+  }
+  
+  .pizza-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #4fcf4f;
+  }
+  
+  .pizza-img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 0 10px #6fff6f88;
+  }
+  
+  .pizza-card h3 {
+    margin: 8px 0 6px 0;
+    color: #6fff6f;
+  }
+  
+  .pizza-card p {
+    margin: 4px 0;
+    font-size: 14px;
+  }
+  
+  .pizza-card p:last-of-type {
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  
+  .add-to-cart {
+    background-color: #6fff6f;
+    color: #0f0f0f;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .add-to-cart:hover {
+    background-color: #4fcf4f;
+  }
+  
+  /* Footer */
+  footer {
+    background-color: #1a1a1a;
+    padding: 15px 20px;
+    border-top: 2px solid #6fff6f;
+    text-align: center;
+  }
+  
+  #goToCart {
+    background-color: #6fff6f;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-weight: 700;
+    color: #0f0f0f;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+  }
+  
+  #goToCart:hover {
+    background-color: #4fcf4f;
+  }
+  
+  /* Cart Page */
+  .cart-container {
+    max-width: 600px;
+    margin: 20px auto 40px;
+    padding: 10px 20px;
+    background-color: #1a1a1a;
+    border: 2px solid #6fff6f;
+    border-radius: 14px;
+    box-shadow: 0 0 18px #6fff6f88;
+    color: #d4ffd4;
+    min-height: 60vh;
+  }
+  
+  .cart-item {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #4fcf4f44;
+    padding: 12px 0;
+  }
+  
+  .cart-item-emoji {
+    font-size: 28px;
+    margin-right: 15px;
+  }
+  
+  .cart-item-info {
+    flex-grow: 1;
+  }
+  
+  .cart-item-name {
+    font-weight: 700;
+    color: #6fff6f;
+    font-size: 18px;
+  }
+  
+  .cart-item-qty {
+    font-size: 14px;
+    margin-top: 4px;
+    color: #a8dba8;
+  }
+  
+  .cart-item-price {
+    font-weight: 700;
+    font-size: 16px;
+    min-width: 80px;
+    text-align: right;
+    color: #6fff6f;
+  }
+  
+  .cart-total {
+    text-align: right;
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 15px;
+    color: #6fff6f;
+  }
+  
+  .cart-buttons {
+    margin-top: 25px;
+    text-align: center;
+  }
+  
+  .cart-buttons button {
+    background-color: #6fff6f;
+    border: none;
+    padding: 12px 30px;
+    margin: 0 12px;
+    border-radius: 14px;
+    color: #0f0f0f;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .cart-buttons button:hover:not(:disabled) {
+    background-color: #4fcf4f;
+  }
+  
+  .cart-buttons button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  /* Confirmation Page */
+  .confirmation-container {
+    display: wrap;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 50vh;
+    max-height: 50vh;
+    max-width: 400px;
+    margin: auto;
+    background-color: #1a1a1a;
+    border: 2px solid #6fff6f;
+    border-radius: 12px;
+    padding: 60px 20px; 
+    box-shadow: 0 0 25px #6fff6f88;
+    text-align: center;
+    color: #d4ffd4;
+  }
+  
+  .thankyou-icon {
+    font-size: 64px;
+    margin-bottom: 30px;
+    color: #6fff6f;
+    text-shadow: 0 0 10px #6fff6f;
+  }
+  
+  .confirmation-container h1 {
+    margin-bottom: 10px;
+    color: #6fff6f;
+  }
+  
+  .confirmation-container p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    color: #a8dba8;
+  }
+  
+  .confirmation-container button {
+    background-color: #6fff6f;
+    color: #0f0f0f;
+    border: none;
+    padding: 14px 40px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .confirmation-container button:hover {
+    background-color: #4fcf4f;
+  }
+  

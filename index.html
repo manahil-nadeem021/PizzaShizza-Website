@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pizza Shizza - Signup</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="splash-screen">
+    <div>
+    <h1>Pizza Shizza</h1><br>
+    <p class="tagline">Slice to Meet You!</p>
+  </div>
+  </div>
+  <div class="signup-container">
+    <div class="center-box">
+      <h1>Pizza Shizza</h1>
+
+      <form id="signupForm">
+        <h2>Sign Up</h2>
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required placeholder="Your Name" />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required placeholder="you@example.com" />
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required placeholder="Password" />
+
+        <button type="submit">Sign Up</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    const splash = document.getElementById("splash-screen");
+    const signup = document.querySelector(".signup-container");
+
+    // Fade out splash screen smoothly
+    splash.style.transition = "opacity 0.5s ease";
+    splash.style.opacity = 0;
+
+    // After fade out, hide splash and show signup
+    setTimeout(() => {
+      splash.style.display = "none";
+      signup.style.display = "flex";  // or 'block' depending on your flex styling
+    }, 500);  // match this to transition duration above
+  }, 2000); // splash screen duration
+});
+
+
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      window.location.href = "menu.html";
+    });
+  </script>
+</body>
+</html>
